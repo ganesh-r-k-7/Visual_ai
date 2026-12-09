@@ -24,14 +24,6 @@ def create_quadrant_filters(
     elem_id_prefix: str = "",
 ) -> Tuple[gr.CheckboxGroup, Dict[str, int]]:
     """Create quadrant checkbox filters with counts."""
-    choices = []
-    for q in QUADRANT_ORDER:
-        count = quadrant_counts.get(q, 0)
-        label = QUADRANT_LABELS.get(q, q)
-        color = QUADRANT_COLORS.get(q, '#95a5a6')
-        # Use HTML for colored dot + label + count
-        choices.append((f"{q} ({label}, {count})", q))
-    
     checkbox_group = gr.CheckboxGroup(
         choices=[(f"{QUADRANT_LABELS[q]} ({quadrant_counts.get(q, 0)})", q) for q in QUADRANT_ORDER],
         label="Emotion Quadrants",
@@ -217,7 +209,7 @@ def create_similarity_controls(
 ) -> Tuple[gr.Dropdown, gr.Dropdown, gr.Slider, gr.Checkbox, gr.Dropdown, gr.Number, gr.Button]:
     """Create controls for similarity grid tab."""
     # Seed item selector
-    item_choices = _format_item_choices(meta)
+    item_choices = _format_item_choices(meta, modality)
     seed_dropdown = gr.Dropdown(
         choices=item_choices,
         label="Seed Item",
@@ -284,13 +276,13 @@ def create_similarity_controls(
             exclude_checkbox, group_dropdown, seed_input, find_btn)
 
 
-def _format_item_choices(meta: pd.DataFrame) -> List[Tuple[str, str]]:
+def _format_item_choices(meta: pd.DataFrame, modality: str) -> List[Tuple[str, str]]:
     """Format item choices for dropdown: 'item_id (quadrant, emotion)'."""
     choices = []
     for _, row in meta.iterrows():
         item_id = row['item_id']
         quadrant = row.get('quadrant', '')
-        if modality_is_art(meta):
+        if modality == "art":
             emotion = row.get('dominant_emotion', '')
             label = f"{item_id} ({quadrant}, {emotion})"
         else:
@@ -299,8 +291,3 @@ def _format_item_choices(meta: pd.DataFrame) -> List[Tuple[str, str]]:
             label = f"{item_id} ({quadrant}, V:{v_mean:.1f} A:{a_mean:.1f})"
         choices.append((label, item_id))
     return choices
-
-
-def modality_is_art(meta: pd.DataFrame) -> bool:
-    """Check if metadata is for art modality."""
-    return 'dominant_emotion' in meta.columns

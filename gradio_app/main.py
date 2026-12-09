@@ -17,26 +17,26 @@ custom_css = css_path.read_text() if css_path.exists() else ""
 
 # Theme
 theme = gr.themes.Soft(
-    primary_hue="blue",
+    primary_hue="teal",
     secondary_hue="slate",
     neutral_hue="slate",
     font=[gr.themes.GoogleFont("Inter"), "ui-sans-serif", "system-ui"],
     font_mono=[gr.themes.GoogleFont("JetBrains Mono"), "ui-monospace", "monospace"],
 ).set(
-    body_background_fill="white",
+    body_background_fill="#F5F6F8",
     body_background_fill_dark="#1a1a2e",
-    block_background_fill="white",
+    block_background_fill="#FFFFFF",
     block_background_fill_dark="#16213e",
     block_border_width="1px",
-    block_border_color="#eaecef",
-    block_shadow="0 1px 3px rgba(0,0,0,0.05)",
-    button_primary_background_fill="#3498db",
-    button_primary_background_fill_hover="#2980b9",
-    button_secondary_background_fill="#ecf0f1",
-    button_secondary_background_fill_hover="#dfe6e9",
-    input_background_fill="white",
-    input_border_color="#dfe6e9",
-    slider_color="#3498db",
+    block_border_color="#E5E7EB",
+    block_shadow="0 1px 3px rgba(16, 24, 40, 0.05)",
+    button_primary_background_fill="#397C83",
+    button_primary_background_fill_hover="#2D646A",
+    button_secondary_background_fill="#EDF0F3",
+    button_secondary_background_fill_hover="#E5E7EB",
+    input_background_fill="#FFFFFF",
+    input_border_color="#E5E7EB",
+    slider_color="#397C83",
 )
 
 
@@ -46,25 +46,23 @@ def build_app() -> gr.Blocks:
     with gr.Blocks(
         title="Visual Intelligence Studio",
         fill_height=True,
+        elem_id="app_container",
     ) as app:
         # Header
         with gr.Row(elem_id="header"):
             gr.HTML("""
-            <div style="text-align: center; padding: 1.5rem 1rem; background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%); border-radius: 12px; margin-bottom: 1rem;">
-                <h1 style="margin: 0; color: white; font-size: 2rem; font-weight: 700;">Visual Intelligence Studio</h1>
-                <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.7); font-size: 1rem;">
-                    Cross-modal exploration of emotion in paintings and music
-                </p>
-                <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
-                    <span style="background: rgba(52,152,219,0.2); color: #3498db; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500;">🎨 Paintings (EmoArt-5k)</span>
-                    <span style="background: rgba(46,204,113,0.2); color: #2ecc71; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500;">🎵 Music (DEAM)</span>
-                    <span style="background: rgba(243,156,18,0.2); color: #f39c12; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500;">🔍 Feature Similarity</span>
-                    <span style="background: rgba(142,68,173,0.2); color: #8e44ad; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500;">📊 Quadrant Analysis</span>
+            <div class="app-header">
+                <div class="app-header-content">
+                    <div class="app-header-title">
+                        <h1>Visual Intelligence Studio</h1>
+                        <p class="subtitle">Cross-modal exploration of emotion in paintings and music</p>
+                    </div>
                 </div>
+                <div class="app-header-divider"></div>
             </div>
             """)
         
-        # Main tabs
+        # Navigation Tabs
         with gr.Tabs(elem_id="main_tabs", selected="explore_art") as tabs:
             create_explore_art_tab()
             create_explore_music_tab()
@@ -73,7 +71,7 @@ def build_app() -> gr.Blocks:
         
         # Footer
         gr.HTML("""
-        <div style="text-align: center; padding: 1.5rem; color: #7f8c8d; font-size: 0.8rem; border-top: 1px solid #eaecef; margin-top: 1rem;">
+        <div class="app-footer">
             <p>Visual Intelligence Studio — Cross-modal emotion exploration</p>
             <p>
                 Paintings: EmoArt-5k (GPT-4o labels) | 

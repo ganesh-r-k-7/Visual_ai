@@ -18,7 +18,7 @@ from gradio_app.config import QUADRANT_COLORS, MODALITY_INFO
 
 def create_quadrant_explorer_tab() -> gr.TabItem:
     """Create the Quadrant Explorer tab."""
-    with gr.TabItem("📊 Quadrant Explorer", id="quadrant_explorer") as tab:
+    with gr.TabItem("Quadrant Explorer", id="quadrant_explorer") as tab:
         # Load metadata and quadrant means
         art_meta = load_art_metadata()
         music_meta = load_music_metadata()
@@ -30,7 +30,7 @@ def create_quadrant_explorer_tab() -> gr.TabItem:
         with gr.Row():
             # Modality selector
             modality_radio = gr.Radio(
-                choices=[("🎨 Paintings", "art"), ("🎵 Music", "music")],
+                choices=[("Paintings", "art"), ("Music", "music")],
                 value="art",
                 label="Dataset",
                 elem_id="qe_modality",
@@ -119,16 +119,11 @@ def create_quadrant_explorer_tab() -> gr.TabItem:
                 provenance,
             )
         
-        def on_view_all(q: str, modality: str) -> Tuple:
+        def on_view_all(q: str, modality: str) -> str:
             """Handle view all button - would navigate to explore tab filtered to quadrant."""
             # In a real app, this could trigger a tab switch with filters
             # For now, show a status message
-            status_html = update_status(
-                None,
-                f"Filter set to {QUADRANT_LABELS[q]} in Explore tab",
-                StatusType.INFO,
-            )
-            return status_html
+            return f"Filter set to {QUADRANT_LABELS[q]} in Explore tab"
         
         # Wire up events
         modality_radio.change(
@@ -146,9 +141,9 @@ def create_quadrant_explorer_tab() -> gr.TabItem:
         # View all buttons
         for i, q in enumerate(QUADRANT_ORDER):
             quadrant_cards[i][2].click(
-                fn=lambda q=q, m=current_modality: on_view_all(q, m.value if hasattr(m, 'value') else "art"),
+                fn=lambda q=q: f"Filter set to {QUADRANT_LABELS[q]} in Explore tab",
                 inputs=[],
-                outputs=[create_status_display("qe_status")],  # This won't work as-is, need a status display
+                outputs=[gr.HTML(elem_id="qe_status_temp")],  # Placeholder
             )
         
         # Initial load

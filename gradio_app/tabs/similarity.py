@@ -20,7 +20,7 @@ from gradio_app.config import MODALITY_INFO, FEATURE_SPACE_DESCRIPTIONS
 
 def create_similarity_tab() -> gr.TabItem:
     """Create the Feature-Based Similarity tab."""
-    with gr.TabItem("🔍 Feature-Based Similarity", id="similarity") as tab:
+    with gr.TabItem("Feature-Based Similarity", id="similarity") as tab:
         # Load metadata for both modalities
         art_meta = load_art_metadata()
         music_meta = load_music_metadata()
@@ -30,7 +30,7 @@ def create_similarity_tab() -> gr.TabItem:
             with gr.Column(scale=1, min_width=320, elem_classes=["sidebar"]):
                 gr.Markdown("### Modality")
                 modality_radio = gr.Radio(
-                    choices=[("🎨 Paintings", "art"), ("🎵 Music", "music")],
+                    choices=[("Paintings", "art"), ("Music", "music")],
                     value="art",
                     label="Dataset",
                     elem_id="sim_modality",

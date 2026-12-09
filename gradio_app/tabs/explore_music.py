@@ -13,18 +13,18 @@ from app import (
 from gradio_app.components import (
     create_gallery, update_gallery,
     create_metadata_panel, update_metadata_panel,
-    create_quadrant_filters, create_valence_arousal_filters,
+    create_valence_arousal_filters,
     create_continuous_sliders, create_grid_mode_controls,
     create_status_display, update_status, StatusType,
     create_quadrant_summary_html,
     create_audio_player, update_audio_player,
 )
-from gradio_app.config import MODALITY_INFO
+from gradio_app.config import MODALITY_INFO, QUADRANT_ORDER, QUADRANT_LABELS
 
 
 def create_explore_music_tab() -> gr.TabItem:
     """Create the Explore Music tab."""
-    with gr.TabItem("🎵 Explore Music", id="explore_music") as tab:
+    with gr.TabItem("Explore Music", id="explore_music") as tab:
         # Load metadata once (cached)
         music_meta = load_music_metadata()
         initial_counts = get_quadrant_counts(music_meta)
@@ -36,10 +36,11 @@ def create_explore_music_tab() -> gr.TabItem:
                 
                 # Quadrant filters with counts
                 quadrant_filter = gr.CheckboxGroup(
-                    choices=[(f"{q} ({initial_counts.get(q, 0)})", q) for q in QUADRANT_ORDER],
+                    choices=[(f"{QUADRANT_LABELS[q]} ({initial_counts.get(q, 0)})", q) for q in QUADRANT_ORDER],
                     label="Emotion Quadrants",
                     value=QUADRANT_ORDER,
                     elem_id="music_quadrants",
+                    elem_classes=["quadrant-filters"],
                 )
                 
                 valence_filter, arousal_filter = create_valence_arousal_filters("music", "music")
@@ -73,6 +74,7 @@ def create_explore_music_tab() -> gr.TabItem:
                 quadrant_summary = gr.HTML(
                     value=create_quadrant_summary_html(initial_counts, "music"),
                     elem_id="music_quadrant_summary",
+                    elem_classes=["quadrant-summary"],
                 )
                 
                 # Metadata panel
@@ -189,7 +191,3 @@ def create_explore_music_tab() -> gr.TabItem:
         current_items_df.value = initial_grid
     
     return tab
-
-
-# Import constants needed in the module
-from app import QUADRANT_ORDER

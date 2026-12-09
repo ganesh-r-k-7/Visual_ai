@@ -49,22 +49,22 @@ def update_status(
     if status_type == StatusType.EMPTY:
         html = f'''
         <div class="{css_class}">
-            <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🔍</div>
+            <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">Search</div>
             <div>{message}</div>
-            {f'<div style="font-size: 0.8rem; color: #95a5a6; margin-top: 0.5rem;">{details}</div>' if details else ''}
+            {f'<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">{details}</div>' if details else ''}
         </div>
         '''
     else:
         icons = {
-            StatusType.INFO: "ℹ️",
-            StatusType.WARNING: "⚠️",
-            StatusType.ERROR: "❌",
-            StatusType.SUCCESS: "✅",
+            StatusType.INFO: "Info",
+            StatusType.WARNING: "Warning",
+            StatusType.ERROR: "Error",
+            StatusType.SUCCESS: "Success",
         }
-        icon = icons.get(status_type, "ℹ️")
+        icon = icons.get(status_type, "Info")
         html = f'''
         <div class="{css_class}">
-            <span style="margin-right: 0.5rem;">{icon}</span>
+            <span style="margin-right: 0.5rem; font-weight: 600;">{icon}</span>
             <span>{message}</span>
             {f'<span style="margin-left: 1rem; font-size: 0.85rem; opacity: 0.8;">{details}</span>' if details else ''}
         </div>
@@ -84,10 +84,10 @@ def create_quadrant_summary_html(quadrant_counts: Dict[str, int], modality: str)
         label = QUADRANT_LABELS.get(q, q)
         color = QUADRANT_COLORS.get(q, '#95a5a6')
         items.append(f'''
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0;">
-                <span style="width: 12px; height: 12px; border-radius: 50%; background: {color}; flex-shrink: 0;"></span>
-                <span style="flex: 1; font-size: 0.85rem;">{label}</span>
-                <span style="font-weight: 600; color: {color};">{count}</span>
+            <div class="summary-row">
+                <span class="quadrant-dot" style="background: {color};"></span>
+                <span class="quadrant-label">{label}</span>
+                <span class="quadrant-count" style="color: {color};">{count}</span>
             </div>
         ''')
     
@@ -95,8 +95,8 @@ def create_quadrant_summary_html(quadrant_counts: Dict[str, int], modality: str)
     modality_name = "Paintings" if modality == "art" else "Music Tracks"
     
     return f'''
-    <div style="padding: 0.5rem; background: #f8f9fa; border-radius: 6px; font-size: 0.85rem;">
-        <div style="font-weight: 600; margin-bottom: 0.5rem;">Showing {total} {modality_name}</div>
+    <div class="quadrant-summary">
+        <div class="summary-header">Showing {total} {modality_name}</div>
         {''.join(items)}
     </div>
     '''

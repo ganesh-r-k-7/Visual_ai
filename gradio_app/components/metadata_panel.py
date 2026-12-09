@@ -81,7 +81,7 @@ def _format_art_metadata(row: pd.Series) -> str:
     
     html = f'''
     <div class="metadata-panel">
-        <h4>🎨 Painting Details</h4>
+        <h4>Painting Details</h4>
         
         <div class="meta-row">
             <span class="meta-label">Item ID</span>
@@ -195,7 +195,7 @@ def _format_music_metadata(row: pd.Series) -> str:
     
     html = f'''
     <div class="metadata-panel">
-        <h4>🎵 Music Details</h4>
+        <h4>Music Details</h4>
         
         <div class="meta-row">
             <span class="meta-label">Item ID</span>
